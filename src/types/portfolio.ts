@@ -26,7 +26,7 @@ export const DEFAULT_DECOR_CATEGORIES: readonly string[] = [
   'Haldi',
   'Mehndi',
   'Reception',
-  'Birthday',
+  'Engagement',
 ] as const;
 
 export const CATEGORIES: readonly FilterOption[] = [
