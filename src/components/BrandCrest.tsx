@@ -1,5 +1,6 @@
-import {useState} from 'react';
-import {BRAND_INFO} from '../types/portfolio';
+import { useState } from 'react';
+import { BRAND_INFO } from '../types/portfolio';
+import defaultLogo from '../assets/logo.jpg';
 
 interface BrandCrestProps {
   customLogoUrl?: string | null;
@@ -12,10 +13,12 @@ export function BrandCrest({
 }: BrandCrestProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
-  if (customLogoUrl && !imgFailed) {
+  const logoSrc = customLogoUrl || defaultLogo;
+
+  if (logoSrc && !imgFailed) {
     return (
       <img
-        src={customLogoUrl}
+        src={logoSrc}
         alt={`${BRAND_INFO.name} logo`}
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
@@ -33,7 +36,6 @@ export function BrandCrest({
     >
       <circle cx="32" cy="32" r="30.5" fill="#5C1A24" stroke="#C59B27" strokeWidth="1.5" />
       <circle cx="32" cy="32" r="25.5" fill="none" stroke="#C59B27" strokeWidth="0.9" strokeOpacity="0.8" />
-      {/* Scalloped arch crown motif */}
       <path
         d="M17 24 C22 18, 27 14, 32 11 C37 14, 42 18, 47 24"
         fill="none"
@@ -41,12 +43,10 @@ export function BrandCrest({
         strokeWidth="1.25"
         strokeLinecap="round"
       />
-      {/* Lotus bud apex */}
       <path
         d="M32 7.5 C34 10, 34 12.2, 32 13.8 C30 12.2, 30 10, 32 7.5 Z"
         fill="#C59B27"
       />
-      {/* Monogram A */}
       <text
         x="32"
         y="40.5"
@@ -61,7 +61,6 @@ export function BrandCrest({
       >
         A
       </text>
-      {/* Subtle lower flourish */}
       <path
         d="M20 47.5 Q32 52.5 44 47.5"
         fill="none"
