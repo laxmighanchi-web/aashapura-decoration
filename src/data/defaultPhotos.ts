@@ -1,44 +1,42 @@
-import type {PhotoItem} from '../types/portfolio';
+import type { PhotoItem } from '../types/portfolio';
 
-export const DEFAULT_PHOTOS: PhotoItem[] = [
-  {
-    id: 'default-wedding-mandap',
-    title: 'Floral Wedding Mandap',
-    category: 'Wedding',
-    src: '/src/assets/images/wedding_floral_mandap_1797874396548.jpg',
-    aspect: 'portrait',
-    createdAt: 1734770005000,
-  },
-  {
-    id: 'default-haldi-marigold',
-    title: 'Marigold Haldi Setup',
-    category: 'Haldi',
-    src: '/src/assets/images/haldi_marigold_setup_1797874399062.jpg',
-    aspect: 'portrait',
-    createdAt: 1734770004000,
-  },
-  {
-    id: 'default-mehndi-lounge',
-    title: 'Royal Mehndi Lounge',
-    category: 'Mehndi',
-    src: '/src/assets/images/mehndi_courtyard_lounge_1797874401110.jpg',
-    aspect: 'portrait',
-    createdAt: 1734770003000,
-  },
-  {
-    id: 'default-reception-stage',
-    title: 'Crystal Reception Stage',
-    category: 'Reception',
-    src: '/src/assets/images/reception_crystal_stage_1797874400732.jpg',
-    aspect: 'landscape',
-    createdAt: 1734770002000,
-  },
-  {
-    id: 'default-wedding-walkway',
-    title: 'Regal Entry Walkway',
-    category: 'Wedding',
-    src: '/src/assets/images/wedding_entry_walkway_1797874399602.jpg',
-    aspect: 'portrait',
-    createdAt: 1734770001000,
-  },
-];
+// Yeh code src/assets/images folder ki SAARI photos ko apne aap load kar lega
+const imageModules = import.meta.glob<string>(
+  '../assets/images/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true, import: 'default' }
+);
+
+export const DEFAULT_PHOTOS: PhotoItem[] = Object.entries(imageModules).map(
+  ([path, src], index) => {
+    const fileName = path.split('/').pop() || `photo-${index + 1}`;
+    const lowerName = fileName.toLowerCase();
+
+    // Aapke file names ke hisaab se category auto-detect
+    let category: PhotoItem['category'] = 'Wedding';
+
+    if (lowerName.includes('haldi')) {
+      category = 'Haldi';
+    } else if (lowerName.includes('mehndi') || lowerName.includes('mahendi') || lowerName.includes('mehendi')) {
+      category = 'Mehndi';
+    } else if (lowerName.includes('reception') || lowerName.includes('repception')) {
+      category = 'Reception';
+    } else if (lowerName.includes('engagement') || lowerName.includes('engement')) {
+      category = 'Engagement';
+    }
+
+    // File name se clean title ban jayega (jaise: "Engagement Decor 1")
+    const cleanTitle = fileName
+      .replace(/\.[^/.]+$/, '')
+      .replace(/[_-]+/g, ' ')
+      .replace(/\b\w/g, (char) => char.toUpperCase());
+
+    return {
+      id: `auto-photo-${index + 1}`,
+      title: cleanTitle,
+      category,
+      src,
+      aspect: 'portrait',
+      createdAt: 1734770000000 + index,
+    };
+  }
+);
